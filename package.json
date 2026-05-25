@@ -1,0 +1,21 @@
+{
+  "name": "web---lv2",
+  "version": "1.0.0",
+  "description": "<hr />",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rama642/web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Rama642/web/issues"
+  },
+  "homepage": "https://github.com/Rama642/web#readme"
+}

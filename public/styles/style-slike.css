@@ -3,16 +3,6 @@
 /* ==================== */
 @import url('https://fonts.googleapis.com/css2?family=Abel&display=swap');
 
-:root {
-	--primary-color: #e50914;
-	--secondary-color: #221f1f;
-	--text-color: #333;
-	--light-gray: #f4f4f4;
-	--shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-	--transition: all 0.3s ease;
-	--border-radius: 8px;
-}
-
 /* ==================== */
 /* SCREEN READER ONLY */
 /* ==================== */

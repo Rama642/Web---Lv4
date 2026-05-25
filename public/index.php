@@ -1,69 +1,181 @@
+<?php
+require_once '../db.php';
+require_once '../auth.php';
+
+$poruka = "";
+
+// LOGIKA ZA REGISTRACIJU
+if (isset($_POST['registracija'])) {
+    $user = trim($_POST['reg_korisnik']);
+    $email = trim($_POST['reg_email']);
+    $pass = $_POST['reg_lozinka'];
+    
+    if (!empty($user) && !empty($email) && !empty($pass)) {
+        // Hashiranje lozinke
+        $hashed_pass = password_hash($pass, PASSWORD_BCRYPT);
+        // Prvi korisnik može biti admin, ili ručno u bazi prebaci ulogu
+        $uloga = 'korisnik'; 
+
+        try {
+            $stmt = $pdo->prepare("INSERT INTO korisnici (korisnicko_ime, email, lozinka, uloga) VALUES (?, ?, ?, ?)");
+            $stmt->execute([$user, $email, $hashed_pass, $uloga]);
+            $poruka = "<p style='color: green;'>Uspješna registracija! Sada se možete prijaviti.</p>";
+        } catch (PDOException $e) {
+            $poruka = "<p style='color: red;'>Korisničko ime ili email već postoje.</p>";
+        }
+    }
+}
+// LOGIKA ZA PRIJAVU
+if (isset($_POST['prijava'])) {
+    $user = trim($_POST['login_korisnik']);
+    $pass = $_POST['login_lozinka'];
+
+    $stmt = $pdo->prepare("SELECT * FROM korisnici WHERE korisnicko_ime = ?");
+    $stmt->execute([$user]);
+    $korisnik = $stmt->fetch();
+
+    if ($korisnik && password_verify($pass, $korisnik['lozinka'])) {
+        $_SESSION['korisnik_id'] = $korisnik['id'];
+        $_SESSION['korisnik_ime'] = $korisnik['korisnicko_ime'];
+        $_SESSION['korisnik_uloga'] = $korisnik['uloga'];
+        header("Location: films.php");
+        exit();
+    } else {
+        $poruka = "<p style='color: red;'>Neispravno korisničko ime ili lozinka.</p>";
+    }
+}
+
+// LOGIKA ZA ODJAVU
+if (isset($_GET['akcija']) && $_GET['akcija'] == 'odjava') {
+    session_destroy();
+    header("Location: index.php");
+    exit();
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="hr">
+
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<!-- SEO meta tagovi -->
-	<meta name="description" content="Filmovita - Otkrijte najbolje filmove svih žanrova. Pregledajte našu bazu filmova s ocjenama, trajanjima i detaljnim informacijama.">
+	<meta name="description"
+		content="Filmovita - Otkrijte najbolje filmove svih žanrova. Pregledajte našu bazu filmova s ocjenama, trajanjima i detaljnim informacijama.">
 	<meta name="keywords" content="filmovi, Netflix, Hollywood, kino, recenzije filmova, žanrovi">
-	<meta name="author" content="Filmovita Tim">
+	<meta name="author" content="Nikola Ramcic">
 	<!-- Open Graph za društvene mreže -->
-	<meta property="og:title" content="Filmovita - Portal za ljubitelje filma">
-	<meta property="og:description" content="Otkrijte najbolje filmove svih žanrova">
-	<meta property="og:type" content="website">
-	
-	<link rel="stylesheet" href="style.css">
-	<link rel="stylesheet" href="style-index.css">
+
+	<link rel="stylesheet" href="./styles/style.css">
+	<link rel="stylesheet" href="./styles/style-index.css">
+
+
+	<!-- Ovo je za PApaParse za lv3 skripta -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+
 	<title>Filmovita - Portal za ljubitelje filma</title>
 </head>
 
 <body>
 	<a href="#main-content" class="skip-link">Preskoči na glavni sadržaj</a>
-	
+
 	<header role="banner">
 		<h1>Dobrodošli na Filmovitu</h1>
 		<p class="tagline">Vaš vodič kroz svijet filma</p>
 	</header>
 
-	<!-- Navigacija s dropdown efektom bez JavaScripta -->
 	<nav role="navigation" aria-label="Glavna navigacija">
 		<input type="checkbox" id="nav-toggle" class="nav-toggle">
 		<label for="nav-toggle" class="nav-button" aria-label="Otvori/zatvori izbornik">
 			<span class="hamburger"></span>
 			<span class="menu-text">Izbornik</span>
 		</label>
-		
+
 		<ul class="nav-menu">
-			<li><a href="index.html" aria-current="page">Početna</a></li>
+			<li><a href="./index.php" aria-current="page">Početna</a></li>
 			<li><a href="grafikon.html">Grafikoni</a></li>
-			<li><a href="slike.html">Galerija</a></li>
+			<li><a href="./slike.php">Galerija</a></li>
 			<li><a href="#contact">Kontakt</a></li>
+			<li><a href="prijava.php">Prijava/Registracija</a></li>
 		</ul>
 	</nav>
+
+
+
+
 
 	<main id="main-content" role="main">
 		<section class="intro-section" aria-labelledby="intro-heading">
 			<h2 id="intro-heading">Otkrijte Svijet Filma</h2>
-			<p>Dobrodošli na Filmovitu, vašu destinaciju za otkrivanje najboljih filmova iz cijelog svijeta. 
-			   Pregledajte našu pažljivo odabranu kolekciju filmova različitih žanrova, od klasičnih 
-			   komedija do uzbudljivih akcijskih trilera.</p>
+			<p>Dobrodošli na Filmovitu, vašu destinaciju za otkrivanje najboljih filmova iz cijelog svijeta.
+				Pregledajte našu pažljivo odabranu kolekciju filmova različitih žanrova, od klasičnih
+				komedija do uzbudljivih akcijskih trilera.</p>
 		</section>
 
 		<div class="content-wrapper">
-			<!-- Glavna sekcija s tablicom -->
 			<section class="table-section" aria-labelledby="table-heading">
 				<h2 id="table-heading">Popis Filmova</h2>
-				
-				<!-- Filteri za tablicu -->
+
 				<div class="table-filters" role="group" aria-label="Filteri za tablicu">
-					<label for="genre-filter">Filtriraj po žanru:</label>
-					<select id="genre-filter" aria-label="Odaberi žanr">
-						<option value="all">Svi žanrovi</option>
+					<label for="filter-genre">Filtriraj po žanru:</label>
+					<select id="filter-genre" aria-label="Odaberi žanr">
+						<option value="">Svi žanrovi</option>
 						<option value="drama">Drama</option>
 						<option value="komedija">Komedija</option>
 						<option value="akcija">Akcija</option>
 						<option value="horor">Horor</option>
 					</select>
+				</div>
+
+				<!--      SSSSSSSSSSSSSSSSSSSSSSssssss                                      -->
+				<div class="table-filters" role="group" aria-label="Filteri za tablicu">
+
+
+					<div class="filter-group">
+						<label for="filter-year-from">Godina od:</label>
+						<input type="number" id="filter-year-from" placeholder="Npr. 1980">
+					</div>
+
+					<div class="filter-group">
+						<label for="filter-country">Država:</label>
+						<input type="text" id="filter-country" placeholder="Npr. SAD">
+					</div>
+
+					<div class="filter-group">
+						<label for="filter-rating">Minimalna ocjena (<span id="rating-value">0</span>):</label>
+						<input type="range" id="filter-rating" min="0" max="10" step="0.1" value="0">
+					</div>
+
+					<button type="button" id="primijeni-filtere" class="submit-button">Primijeni filtere</button>
+				</div>
+
+
+				<!--      SSSSSSSSSSSSSSSSSSSSSSssssss                                      -->
+
+
+
+				<div>
+					<table role="table" aria-label="Tablica filmova s detaljima" id="filmovi-tablica">
+						<caption>DINAMIČKI pregled filmova s osnovnim informacijama - ocjenama, trajanjem i zemljom podrijetla
+						</caption>
+						<thead>
+							<tr>
+								<th scope="col">Naslov</th>
+								<th scope="col">Godina</th>
+								<th scope="col">Žanr</th>
+								<th scope="col">Trajanje (min)</th>
+								<th scope="col">Država</th>
+								<th scope="col">Ocjena</th>
+							  <th scope="col">Dodaj u kosaricu</th>
+							</tr>
+						</thead>
+						<tbody>
+						</tbody>
+					</table>
+
+
 				</div>
 
 				<div class="table-container">
@@ -257,46 +369,57 @@
 				</div>
 			</section>
 
-			<!-- Aside s posterima filmova -->
-			<aside class="movie-posters" role="complementary" aria-labelledby="posters-heading">
+			<aside  class="movie-posters" role="complementary" aria-labelledby="posters-heading">
+				<div id="kosarica">
+					
+					<h2>Moja kosarica</h2>
+						<ul id="lista-kosarice">
+							<!-- Dinamicki popunjeno -->
+						</ul>
+						<button id="potvrdi-kosaricu" onclick="potvrdiOdabire()">Potvrdi odabir</button>
+				</div>	
+
 				<h3 id="posters-heading">Izdvojeni Filmovi</h3>
-				
-				<!-- Slika se mijenja ovisno o veličini ekrana -->
+
 				<figure class="poster-figure">
 					<picture>
 						<!-- Desktop verzija (velika slika) -->
-						<source media="(min-width: 1024px)" 
-						        srcset="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop" 
-						        width="400" height="600">
+						<source media="(min-width: 1024px)"
+							srcset="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop" width="400"
+							height="600">
 						<!-- Tablet verzija (srednja slika) -->
-						<source media="(min-width: 768px)" 
-						        srcset="https://images.unsplash.com/photo-1574267432644-f610c622e08f?w=350&h=500&fit=crop" 
-						        width="350" height="500">
+						<source media="(min-width: 768px)"
+							srcset="https://images.unsplash.com/photo-1574267432644-f610c622e08f?w=350&h=500&fit=crop" width="350"
+							height="500">
 						<!-- Mobile verzija (mala slika) -->
-						<img src="https://images.unsplash.com/photo-1594908900066-3f47337549d8?w=300&h=400&fit=crop" 
-						     alt="Poster filma Some Like It Hot - klasična komedija iz 1959."
-						     loading="lazy"
-						     width="300" height="400"
-						     class="poster-image">
+						<a href="https://www.youtube.com/watch?v=67rXrioVVmM">
+
+
+							<img
+								src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdOMqXFq6EsAuUkpdIWpFf5Pgmhdgy8h8MG8HxOIJP4Dj9Yz-BeCWdh_n5sC_UbRvVYWWUEeFgiB-sAe5eZ5nP-fuJU_Gf5IAZykwBgRU&s=10"
+								alt="Zekoslav mrkva" loading="lazy" width="300" height="400" class="poster-image">
+
+						</a>
 					</picture>
-					<figcaption>Some Like It Hot (1959) - Ocjena: 9.1</figcaption>
+					<figcaption>Zekoslav mrkva</figcaption>
 				</figure>
 
 				<figure class="poster-figure">
 					<picture>
-						<source media="(min-width: 1024px)" 
-						        srcset="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=400&h=600&fit=crop" 
-						        width="400" height="600">
-						<source media="(min-width: 768px)" 
-						        srcset="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=350&h=500&fit=crop" 
-						        width="350" height="500">
-						<img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=300&h=400&fit=crop" 
-						     alt="Poster filma Fail-Safe - drama iz 1964."
-						     loading="lazy"
-						     width="300" height="400"
-						     class="poster-image">
+						<source media="(min-width: 1024px)"
+							srcset="https://static.wikia.nocookie.net/dubs/images/6/64/Potraga_za_nemom.jpg/revision/latest?cb=20170119073729&path-prefix=hr"
+							width="400" height="600">
+						<source media="(min-width: 768px)"
+							srcset="https://static.wikia.nocookie.net/dubs/images/6/64/Potraga_za_nemom.jpg/revision/latest?cb=20170119073729&path-prefix=hr"
+							width="350" height="500">
+
+						<a href="https://www.youtube.com/watch?v=SPHfeNgogVs">
+
+							<img src="https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p31890_p_v10_bb.jpg"
+								alt="Potraga za Nemom" loading="lazy" width="300" height="400" class="poster-image">
+						</a>
 					</picture>
-					<figcaption>Fail-Safe (1964) - Ocjena: 8.2</figcaption>
+					<figcaption>Potraga za Nemom</figcaption>
 				</figure>
 
 				<div class="cta-box">
@@ -349,7 +472,7 @@
 
 	<footer role="contentinfo">
 		<div class="footer-content">
-			<p>&copy; 2025 Filmovita. Sva prava pridržana.</p>
+			<p>&copy; 2026 Filmovita - Web programiranje. Sva prava pridržana.</p>
 			<nav aria-label="Footer navigacija">
 				<ul class="footer-links">
 					<li><a href="#" aria-label="Politika privatnosti">Privatnost</a></li>
@@ -359,5 +482,9 @@
 			</nav>
 		</div>
 	</footer>
+
+	<script src="./script.js"></script>
+
 </body>
+
 </html>

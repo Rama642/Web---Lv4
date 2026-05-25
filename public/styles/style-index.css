@@ -1,60 +1,8 @@
-/* ==================== */
-/* CSS VARIJABLE */
-/* ==================== */
-:root {
-	--primary-color: #e50914;
-	--secondary-color: #221f1f;
-	--accent-color: #f5f5f1;
-	--text-color: #333;
-	--light-gray: #f4f4f4;
-	--border-color: #ddd;
-	--shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-	--transition: all 0.3s ease;
-	--border-radius: 8px;
-}
-
-/* ==================== */
-/* RESET I OSNOVNO */
-/* ==================== */
-* {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
-}
-
-body {
-	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-	line-height: 1.6;
-	color: var(--text-color);
-	background-color: var(--light-gray);
-}
-
-/* Skip link za pristupačnost (pojavljuje se samo pri focusu) */
-.skip-link {
-	position: absolute;
-	top: -40px;
-	left: 0;
-	background: var(--primary-color);
-	color: white;
-	padding: 8px;
-	text-decoration: none;
-	z-index: 100;
-}
-
-.skip-link:focus {
-	top: 0;
-}
 
 /* ==================== */
 /* HEADER */
 /* ==================== */
 header {
-	background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
-	color: white;
-	padding: 40px 20px;
-	text-align: center;
-	box-shadow: var(--shadow);
-	/* Animacija za header */
 	animation: slideDown 0.6s ease-out;
 }
 
@@ -69,119 +17,7 @@ header {
 	}
 }
 
-header h1 {
-	font-size: 2.5rem;
-	margin-bottom: 10px;
-	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-}
 
-.tagline {
-	font-size: 1.1rem;
-	opacity: 0.9;
-}
-
-/* ==================== */
-/* NAVIGACIJA S DROPDOWN (BEZ JS) */
-/* ==================== */
-nav {
-	background-color: var(--secondary-color);
-	position: sticky;
-	top: 0;
-	z-index: 50;
-	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-
-/* Sakrij checkbox */
-.nav-toggle {
-	display: none;
-}
-
-.nav-button {
-	display: none; /* Prikazuje se samo na mobilnim uređajima */
-	background-color: var(--primary-color);
-	color: white;
-	padding: 15px 20px;
-	cursor: pointer;
-	align-items: center;
-	gap: 10px;
-	transition: var(--transition);
-}
-
-.hamburger {
-	display: block;
-	width: 25px;
-	height: 3px;
-	background-color: white;
-	position: relative;
-	transition: var(--transition);
-}
-
-.hamburger::before,
-.hamburger::after {
-	content: '';
-	position: absolute;
-	width: 25px;
-	height: 3px;
-	background-color: white;
-	transition: var(--transition);
-}
-
-.hamburger::before {
-	top: -8px;
-}
-
-.hamburger::after {
-	top: 8px;
-}
-
-/* Animacija hamburger ikone */
-.nav-toggle:checked ~ .nav-button .hamburger {
-	background-color: transparent;
-}
-
-.nav-toggle:checked ~ .nav-button .hamburger::before {
-	transform: rotate(45deg);
-	top: 0;
-}
-
-.nav-toggle:checked ~ .nav-button .hamburger::after {
-	transform: rotate(-45deg);
-	top: 0;
-}
-
-.nav-menu {
-	list-style: none;
-	display: flex;
-	justify-content: center;
-	gap: 0;
-	padding: 0;
-	margin: 0;
-}
-
-.nav-menu li {
-	position: relative;
-}
-
-.nav-menu a {
-	display: block;
-	color: white;
-	text-decoration: none;
-	padding: 18px 25px;
-	transition: var(--transition);
-	font-weight: 500;
-	border-bottom: 3px solid transparent;
-}
-
-.nav-menu a:hover,
-.nav-menu a:focus {
-	background-color: var(--primary-color);
-	border-bottom-color: white;
-}
-
-.nav-menu a[aria-current="page"] {
-	background-color: rgba(229, 9, 20, 0.3);
-	border-bottom-color: var(--primary-color);
-}
 
 /* ==================== */
 /* MAIN CONTENT */
@@ -192,16 +28,7 @@ main {
 	padding: 20px;
 }
 
-.intro-section {
-	background: white;
-	padding: 40px;
-	margin-bottom: 30px;
-	border-radius: var(--border-radius);
-	box-shadow: var(--shadow);
-	text-align: center;
-	/* Animacija za fade in */
-	animation: fadeIn 0.8s ease-in;
-}
+
 
 @keyframes fadeIn {
 	from {
@@ -214,11 +41,7 @@ main {
 	}
 }
 
-.intro-section h2 {
-	color: var(--primary-color);
-	font-size: 2rem;
-	margin-bottom: 15px;
-}
+
 
 /* ==================== */
 /* CONTENT WRAPPER (Grid Layout) */
@@ -331,6 +154,23 @@ td strong {
 	border-radius: 15px;
 	font-size: 0.85rem;
 	font-weight: 500;
+}
+
+button[onclick*="dodajUKosaricu"] {
+	background: var(--primary-color);
+	color: white;
+	border: none;
+	padding: 8px 14px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 0.85rem;
+	font-weight: 500;
+	transition: var(--transition);
+}
+
+button[onclick*="dodajUKosaricu"]:hover {
+	background: var(--secondary-color);
+	transform: scale(1.05);
 }
 
 /* ==================== */
@@ -527,39 +367,83 @@ figcaption {
 }
 
 /* ==================== */
-/* FOOTER */
+/* KOŠARICA */
 /* ==================== */
-footer {
-	background: var(--secondary-color);
-	color: white;
-	padding: 30px 20px;
-	text-align: center;
-	margin-top: 50px;
+#kosarica {
+	background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+	-border: 10px solid var(--primary-color);
+	margin-bottom: 30px;
 }
 
-.footer-content {
-	max-width: 1400px;
-	margin: 0 auto;
+#kosarica h2 {
+	color: var(--primary-color);
+	margin-bottom: 15px;
 }
 
-.footer-links {
+#lista-kosarice {
 	list-style: none;
-	display: flex;
-	justify-content: center;
-	gap: 20px;
-	margin-top: 15px;
+	padding: 0;
+	margin-bottom: 20px;
 }
 
-.footer-links a {
-	color: white;
-	text-decoration: none;
+#lista-kosarice li {
+	background: white;
+	padding: 12px;
+	margin-bottom: 10px;
+	border-radius: 5px;
+	border-left: 4px solid var(--primary-color);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 	transition: var(--transition);
 }
 
-.footer-links a:hover,
-.footer-links a:focus {
-	color: var(--primary-color);
+#lista-kosarice li:hover {
+	transform: translateX(5px);
+	box-shadow: 0 4px 8px rgba(0,0,0,0.15);
 }
+
+#lista-kosarice button {
+	background: #e74c3c;
+	color: white;
+	border: none;
+	padding: 6px 12px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 0.85rem;
+	transition: var(--transition);
+}
+
+#lista-kosarice button:hover {
+	background: #c0392b;
+	transform: scale(1.05);
+}
+
+#potvrdi-kosaricu {
+	width: 100%;
+	background: var(--primary-color);
+	color: white;
+	border: none;
+	padding: 12px;
+	border-radius: 5px;
+	font-size: 1rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: var(--transition);
+}
+
+#potvrdi-kosaricu:hover {
+	background: var(--secondary-color);
+	transform: translateY(-2px);
+	box-shadow: var(--shadow);
+}
+
+/* ==================== */
+/* FOOTER */
+/* ==================== */
+
+
 
 /* ==================== */
 /* RESPONZIVNOST - TABLET */
@@ -586,24 +470,7 @@ footer {
 /* RESPONZIVNOST - MOBILE */
 /* ==================== */
 @media (max-width: 768px) {
-	/* Prikaži hamburger menu */
-	.nav-button {
-		display: flex;
-	}
 	
-	.nav-menu {
-		display: none;
-		flex-direction: column;
-		background-color: var(--secondary-color);
-	}
-	
-	.nav-toggle:checked ~ .nav-menu {
-		display: flex;
-	}
-	
-	.nav-menu a {
-		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-	}
 	
 	/* Tablica - responzivni prikaz */
 	table {
@@ -690,3 +557,83 @@ footer {
 		gap: 10px;
 	}
 }
+
+
+
+/* ==============nadogradnja cssa za LV4 ====== */
+
+.auth-section {
+			display: flex;
+			justify-content: center;
+			gap: 40px;
+			max-width: 1000px;
+			margin: 40px auto;
+			padding: 0 20px;
+			flex-wrap: wrap;
+		}
+		.form-container {
+			background: white;
+			padding: 30px;
+			border-radius: var(--border-radius);
+			box-shadow: var(--shadow);
+			border-top: 4px solid var(--primary-color);
+	
+		}
+		.form-container h2 {
+			margin-bottom: 20px;
+			color: var(--secondary-color);
+			border-bottom: 2px solid var(--light-gray);
+			padding-bottom: 10px;
+		}
+		.form-container form {
+			
+		}
+	
+		.uspjeh { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+		.greska { background-color: #fde8e8; color: #b71c1c; border: 1px solid #f8b7b7; }
+		.status-prijave {
+			background: white;
+			max-width: 1000px;
+			margin: 30px auto;
+			padding: 20px;
+			border-radius: var(--border-radius);
+			box-shadow: var(--shadow);
+			text-align: center;
+		}
+		.odjava-link {
+			color: var(--primary-color);
+			font-weight: bold;
+			text-decoration: none;
+			margin-left: 10px;
+		}
+		.odjava-link:hover { text-decoration: underline; }
+
+		.form-container input{
+			width: 100%;
+			padding: 12px;
+			border: 2px solid var(--border-color);
+			border-radius: 5px;
+			font-size: 1rem;
+			font-family: inherit;
+			transition: var(--transition);
+		}
+
+		.form-container input:focus {
+			outline: none;
+			border-color: var(--primary-color);
+			box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+		}
+
+		.form-container button {
+			width: 100%;
+			background: var(--primary-color);
+			color: white;
+			border: none;
+			padding: 15px;
+			border-radius: 5px;
+			font-size: 1.1rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: var(--transition);
+		}
+		

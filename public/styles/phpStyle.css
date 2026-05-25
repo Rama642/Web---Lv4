@@ -1,0 +1,744 @@
+/* ==================== */
+/* phpStyle.css - ZAJEDNIČKI STIL ZA dashboard.php i films.php */
+/* Nasljeđuje CSS varijable iz style.css */
+/* ==================== */
+
+/* ==================== */
+/* HEADER & NAV - PHP STRANICE */
+/* ==================== */
+header {
+	background: linear-gradient(135deg, var(--secondary-color) 0%, #3a0a0a 60%, var(--primary-color) 100%);
+	color: white;
+	padding: 30px 40px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 15px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+	animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+	from { transform: translateY(-100%); opacity: 0; }
+	to   { transform: translateY(0);     opacity: 1; }
+}
+
+header h1 {
+	font-size: 2rem;
+	font-weight: 700;
+	letter-spacing: -0.5px;
+	margin: 0;
+	text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+header p {
+	margin: 4px 0 0;
+	font-size: 0.95rem;
+	opacity: 0.85;
+}
+
+header nav {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	background: transparent;
+	position: static;
+	box-shadow: none;
+	padding: 0;
+}
+
+header nav a {
+	color: rgba(255, 255, 255, 0.85);
+	text-decoration: none;
+	padding: 8px 16px;
+	border-radius: 6px;
+	font-size: 0.9rem;
+	font-weight: 500;
+	transition: all 0.2s ease;
+	border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+header nav a:hover {
+	background: rgba(255, 255, 255, 0.15);
+	color: white;
+	border-color: rgba(255, 255, 255, 0.35);
+}
+
+header nav a[style*="red"],
+header nav a[style*="color: red"] {
+	background: var(--primary-color) !important;
+	color: white !important;
+	border-color: transparent !important;
+	font-weight: 700;
+}
+
+header nav a[style*="red"]:hover {
+	background: #c0070f !important;
+	transform: translateY(-1px);
+}
+
+/* Separator "|" između linkova */
+header nav a + a::before {
+	content: "";
+}
+
+/* ==================== */
+/* BADGE - ULOGE KORISNIKA */
+/* ==================== */
+.badge-admin,
+span[style*="background: red"] {
+	background: var(--primary-color) !important;
+	color: white !important;
+	padding: 3px 10px !important;
+	border-radius: 4px !important;
+	font-size: 0.75rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+}
+
+.badge-user,
+span[style*="background: #3498db"] {
+	background: #2980b9 !important;
+	color: white !important;
+	padding: 3px 10px !important;
+	border-radius: 4px !important;
+	font-size: 0.75rem !important;
+}
+
+/* ==================== */
+/* MAIN WRAPPER */
+/* ==================== */
+main {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 30px 25px;
+	animation: fadeUp 0.6s ease-out;
+}
+
+@keyframes fadeUp {
+	from { opacity: 0; transform: translateY(20px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+main h2 {
+	color: var(--secondary-color);
+	font-size: 1.6rem;
+	margin-bottom: 20px;
+	padding-bottom: 10px;
+	border-bottom: 3px solid var(--primary-color);
+	display: inline-block;
+}
+
+/* ==================== */
+/* PORUKE - GREŠKA / USPJEH / UPOZORENJE */
+/* ==================== */
+.poruka,
+div[style*="background-color: #f8d7da"],
+div[style*="background-color: #d4edda"],
+div[style*="border: 2px solid red"],
+div[style*="border: 2px solid green"],
+div[style*="border: 2px solid orange"] {
+	padding: 14px 18px !important;
+	border-radius: 8px !important;
+	margin-bottom: 20px !important;
+	font-size: 0.95rem !important;
+	display: flex !important;
+	align-items: flex-start !important;
+	gap: 10px !important;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+	border-left-width: 5px !important;
+	border-left-style: solid !important;
+}
+
+/* Greška */
+div[style*="background-color: #f8d7da"],
+div[style*="border: 2px solid red"] {
+	background: #fff5f5 !important;
+	color: #9b1c1c !important;
+	border-color: var(--primary-color) !important;
+}
+
+/* Uspjeh */
+div[style*="background-color: #d4edda"],
+div[style*="border: 2px solid green"] {
+	background: #f0fdf4 !important;
+	color: #14532d !important;
+	border-color: #22c55e !important;
+}
+
+/* Upozorenje */
+div[style*="border: 2px solid orange"] {
+	background: #fffbeb !important;
+	color: #92400e !important;
+	border-color: #f59e0b !important;
+}
+
+/* Gumb unutar upozorenja */
+div[style*="border: 2px solid red"] button,
+div[style*="border: 2px solid red"] form button {
+	background: var(--primary-color) !important;
+	color: white !important;
+	border: none !important;
+	padding: 8px 18px !important;
+	border-radius: 6px !important;
+	cursor: pointer !important;
+	font-weight: 600 !important;
+	margin-top: 10px !important;
+	transition: all 0.2s ease !important;
+}
+
+div[style*="border: 2px solid red"] button:hover {
+	background: #c0070f !important;
+}
+
+/* ==================== */
+/* FORMA - DASHBOARD (DODAJ FILM) */
+/* ==================== */
+form[action="dashboard.php"],
+form[enctype="multipart/form-data"] {
+	background: white;
+	padding: 35px;
+	border-radius: 12px;
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.09);
+	border-top: 4px solid var(--primary-color);
+	max-width: 620px;
+}
+
+form[action="dashboard.php"] label,
+form[enctype="multipart/form-data"] label {
+	display: block;
+	font-weight: 600;
+	color: var(--secondary-color);
+	margin-bottom: 6px;
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+}
+
+form[action="dashboard.php"] input,
+form[enctype="multipart/form-data"] input[type="text"],
+form[enctype="multipart/form-data"] input[type="number"] {
+	width: 100% !important;
+	padding: 11px 14px !important;
+	border: 2px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	font-size: 1rem !important;
+	font-family: inherit !important;
+	transition: all 0.2s ease !important;
+	background: #fafafa !important;
+	color: var(--text-color) !important;
+	margin-bottom: 0 !important;
+}
+
+form[action="dashboard.php"] input:focus,
+form[enctype="multipart/form-data"] input[type="text"]:focus,
+form[enctype="multipart/form-data"] input[type="number"]:focus {
+	outline: none !important;
+	border-color: var(--primary-color) !important;
+	background: white !important;
+	box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1) !important;
+}
+
+/* File input */
+input[type="file"] {
+	padding: 10px 0 !important;
+	border: none !important;
+	background: transparent !important;
+	font-size: 0.9rem !important;
+	color: var(--text-color) !important;
+	cursor: pointer !important;
+}
+
+input[type="file"]::file-selector-button {
+	background: var(--secondary-color);
+	color: white;
+	border: none;
+	padding: 8px 16px;
+	border-radius: 6px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+	margin-right: 12px;
+	transition: background 0.2s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+	background: var(--primary-color);
+}
+
+/* Submit gumb dashboard forme */
+form[action="dashboard.php"] button[type="submit"],
+form[enctype="multipart/form-data"] button[type="submit"] {
+	width: 100% !important;
+	background: linear-gradient(135deg, var(--primary-color), #c0070f) !important;
+	color: white !important;
+	border: none !important;
+	padding: 14px !important;
+	border-radius: 8px !important;
+	font-size: 1.05rem !important;
+	font-weight: 700 !important;
+	cursor: pointer !important;
+	transition: all 0.25s ease !important;
+	letter-spacing: 0.3px !important;
+	margin-top: 8px !important;
+	box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3) !important;
+}
+
+form[action="dashboard.php"] button[type="submit"]:hover,
+form[enctype="multipart/form-data"] button[type="submit"]:hover {
+	transform: translateY(-2px) !important;
+	box-shadow: 0 8px 20px rgba(229, 9, 20, 0.4) !important;
+}
+
+form[action="dashboard.php"] button[type="submit"]:active {
+	transform: translateY(0) !important;
+}
+
+/* ==================== */
+/* FILTER FORMA - FILMS.PHP */
+/* ==================== */
+form[method="GET"] {
+	background: white;
+	padding: 20px 25px;
+	border-radius: 10px;
+	box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+	margin-bottom: 28px;
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+	align-items: center;
+	border-left: 4px solid var(--primary-color);
+}
+
+form[method="GET"] input[type="text"],
+form[method="GET"] input[type="number"] {
+	padding: 10px 14px;
+	border: 2px solid #e2e8f0;
+	border-radius: 8px;
+	font-size: 0.95rem;
+	font-family: inherit;
+	transition: all 0.2s ease;
+	background: #fafafa;
+	min-width: 180px;
+	color: var(--text-color);
+}
+
+form[method="GET"] input:focus {
+	outline: none;
+	border-color: var(--primary-color);
+	background: white;
+	box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+}
+
+form[method="GET"] button[type="submit"] {
+	background: var(--secondary-color) !important;
+	color: white !important;
+	border: none !important;
+	padding: 10px 22px !important;
+	border-radius: 8px !important;
+	font-size: 0.95rem !important;
+	font-weight: 600 !important;
+	cursor: pointer !important;
+	transition: all 0.2s ease !important;
+}
+
+form[method="GET"] button[type="submit"]:hover {
+	background: var(--primary-color) !important;
+	transform: translateY(-1px) !important;
+}
+
+/* "Očisti filtere" link */
+form[method="GET"] a {
+	padding: 10px 16px;
+	background: #f1f5f9;
+	color: #475569;
+	text-decoration: none;
+	border-radius: 8px;
+	font-size: 0.9rem;
+	font-weight: 500;
+	border: 1px solid #e2e8f0;
+	transition: all 0.2s ease;
+}
+
+form[method="GET"] a:hover {
+	background: #e2e8f0;
+	color: var(--secondary-color);
+}
+
+/* ==================== */
+/* TABLICA - POPIS FILMOVA */
+/* ==================== */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	background: white;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+	margin-bottom: 35px;
+}
+
+table caption {
+	caption-side: bottom;
+	padding: 10px;
+	font-style: italic;
+	color: #94a3b8;
+	font-size: 0.85rem;
+}
+
+thead tr {
+	background: var(--secondary-color) !important;
+}
+
+thead th {
+	padding: 16px 18px;
+	text-align: left;
+	font-weight: 700;
+	text-transform: uppercase;
+	font-size: 0.78rem;
+	letter-spacing: 0.8px;
+	color: rgba(255,255,255,0.9);
+	background: transparent !important;
+}
+
+tbody tr {
+	border-bottom: 1px solid #f1f5f9;
+	transition: all 0.2s ease;
+}
+
+tbody tr:last-child {
+	border-bottom: none;
+}
+
+tbody tr:hover {
+	background: rgba(229, 9, 20, 0.04) !important;
+	transform: none;
+}
+
+tbody td {
+	padding: 14px 18px;
+	font-size: 0.95rem;
+	color: var(--text-color);
+	vertical-align: middle;
+}
+
+/* Naslov filma - link */
+tbody td a[style*="color: #2980b9"],
+tbody td a {
+	color: var(--primary-color) !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+	transition: all 0.2s ease;
+}
+
+tbody td a:hover {
+	text-decoration: underline !important;
+	opacity: 0.8;
+}
+
+/* Ocjena crvena (manja od 5) */
+tbody td[style*="color: red"] {
+	color: var(--primary-color) !important;
+}
+
+/* "Nema filmova" ćelija */
+tbody td[colspan] {
+	text-align: center;
+	padding: 40px !important;
+	color: #94a3b8 !important;
+	font-size: 1.05rem;
+	background: #fafafa;
+}
+
+/* ==================== */
+/* GUMB "DODAJ U KOŠARICU" (u tablici) */
+/* ==================== */
+tbody form {
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	box-shadow: none;
+	border: none;
+}
+
+tbody form button {
+	background: var(--primary-color) !important;
+	color: white !important;
+	border: none !important;
+	padding: 7px 16px !important;
+	border-radius: 6px !important;
+	font-size: 0.85rem !important;
+	font-weight: 600 !important;
+	cursor: pointer !important;
+	transition: all 0.2s ease !important;
+	white-space: nowrap;
+}
+
+tbody form button:hover {
+	background: var(--secondary-color) !important;
+	transform: scale(1.05) !important;
+}
+
+/* ==================== */
+/* OSOBNA VIDEOTEKA (KOŠARICA) */
+/* ==================== */
+ul[style*="background: #fdfdfd"],
+ul[style*="list-style-type: none"] {
+	background: white !important;
+	padding: 0 !important;
+	border: none !important;
+	border-radius: 12px !important;
+	box-shadow: 0 4px 20px rgba(0,0,0,0.09) !important;
+	overflow: hidden !important;
+	list-style: none !important;
+	margin-bottom: 30px !important;
+}
+
+ul[style*="background: #fdfdfd"] li,
+ul[style*="list-style-type: none"] li {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	max-width: 100% !important;
+	padding: 14px 22px !important;
+	border-bottom: 1px solid #f1f5f9 !important;
+	margin: 0 !important;
+	transition: background 0.15s ease !important;
+}
+
+ul[style*="background: #fdfdfd"] li:last-child,
+ul[style*="list-style-type: none"] li:last-child {
+	border-bottom: none !important;
+}
+
+ul[style*="background: #fdfdfd"] li:hover {
+	background: #fafafa !important;
+}
+
+/* Naslov filma u videoteci */
+ul[style*="background: #fdfdfd"] li a {
+	color: var(--secondary-color) !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+	font-size: 1rem !important;
+	transition: color 0.2s ease;
+}
+
+ul[style*="background: #fdfdfd"] li a:hover {
+	color: var(--primary-color) !important;
+}
+
+/* Forma za brisanje unutar videoteke */
+ul li form {
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	border: none !important;
+}
+
+/* Gumb "Obriši" u videoteci */
+ul li form button {
+	background: transparent !important;
+	color: var(--primary-color) !important;
+	border: 1.5px solid var(--primary-color) !important;
+	padding: 5px 14px !important;
+	border-radius: 6px !important;
+	cursor: pointer !important;
+	font-size: 0.82rem !important;
+	font-weight: 600 !important;
+	transition: all 0.2s ease !important;
+}
+
+ul li form button:hover {
+	background: var(--primary-color) !important;
+	color: white !important;
+	transform: none !important;
+}
+
+/* Prazna videoteka poruka */
+ul + p[style*="color: #999"],
+p[style*="color: #999"] {
+	color: #94a3b8 !important;
+	text-align: center;
+	padding: 30px;
+	background: white;
+	border-radius: 12px;
+	box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+	font-size: 1rem;
+}
+
+/* ==================== */
+/* HR SEPARATOR */
+/* ==================== */
+hr {
+	border: none;
+	border-top: 2px solid #f1f5f9;
+	margin: 35px 0;
+}
+
+/* ==================== */
+/* RESPONZIVNOST - TABLET */
+/* ==================== */
+@media (max-width: 1024px) {
+	header {
+		padding: 22px 25px;
+	}
+
+	header h1 {
+		font-size: 1.7rem;
+	}
+
+	form[method="GET"] {
+		gap: 10px;
+	}
+
+	form[method="GET"] input {
+		min-width: 140px;
+	}
+}
+
+/* ==================== */
+/* RESPONZIVNOST - MOBILE */
+/* ==================== */
+@media (max-width: 768px) {
+	header {
+		flex-direction: column;
+		align-items: flex-start;
+		padding: 20px 18px;
+	}
+
+	header h1 {
+		font-size: 1.4rem;
+	}
+
+	header nav {
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	header nav a {
+		padding: 7px 12px;
+		font-size: 0.85rem;
+	}
+
+	main {
+		padding: 20px 15px;
+	}
+
+	main h2 {
+		font-size: 1.3rem;
+	}
+
+	/* Forma dashboard */
+	form[action="dashboard.php"],
+	form[enctype="multipart/form-data"] {
+		padding: 22px 18px;
+	}
+
+	/* Filter forma */
+	form[method="GET"] {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	form[method="GET"] input[type="text"],
+	form[method="GET"] input[type="number"] {
+		min-width: 0;
+		width: 100%;
+	}
+
+	form[method="GET"] button,
+	form[method="GET"] a {
+		text-align: center;
+		width: 100%;
+	}
+
+	/* Tablica - responzivni prikaz */
+	table, thead, tbody, th, td, tr {
+		display: block;
+	}
+
+	thead {
+		display: none;
+	}
+
+	tbody tr {
+		background: white;
+		margin-bottom: 12px;
+		border-radius: 10px;
+		padding: 14px;
+		box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+		border-bottom: none !important;
+	}
+
+	tbody td {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 8px 4px;
+		border-bottom: 1px solid #f1f5f9;
+		font-size: 0.9rem;
+	}
+
+	tbody td:last-child {
+		border-bottom: none;
+	}
+
+	tbody td::before {
+		content: attr(data-label);
+		font-weight: 700;
+		color: var(--secondary-color);
+		font-size: 0.78rem;
+		text-transform: uppercase;
+		letter-spacing: 0.4px;
+		flex-shrink: 0;
+		margin-right: 10px;
+	}
+
+	/* Videoteka */
+	ul[style*="background: #fdfdfd"] li {
+		flex-wrap: wrap;
+		gap: 10px;
+		padding: 12px 15px !important;
+	}
+}
+
+@media (max-width: 480px) {
+	header h1 {
+		font-size: 1.2rem;
+	}
+
+	form[action="dashboard.php"],
+	form[enctype="multipart/form-data"] {
+		padding: 18px 14px;
+	}
+}
+
+/* ==================== */
+/* PRINT STYLES */
+/* ==================== */
+@media print {
+	header nav,
+	form[method="GET"],
+	tbody form {
+		display: none !important;
+	}
+
+	header {
+		background: none;
+		color: black;
+		border-bottom: 2px solid black;
+		box-shadow: none;
+	}
+
+	table {
+		box-shadow: none;
+	}
+
+	tbody tr:hover {
+		background: transparent !important;
+	}
+}
